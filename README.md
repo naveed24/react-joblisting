@@ -1,61 +1,75 @@
 <div align="center">
-  <img src="src/assets/images/logo.png" alt="React JobListing logo" width="88" />
-  <h1>React JobListing</h1>
-  <p><strong>Discover opportunities. Manage listings. Build with React.</strong></p>
-  <p>A responsive job board powered by React, Vite, Tailwind CSS and a lightweight REST API.</p>
-  <p>
-    <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
-    <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-    <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-    <img src="https://img.shields.io/badge/JSON_Server-REST_API-4F46E5?style=for-the-badge" alt="JSON Server" />
-  </p>
-  <p><a href="#-getting-started">Getting started</a> · <a href="#-features">Features</a> · <a href="#-architecture">Architecture</a> · <a href="#-api-reference">API reference</a></p>
+
+<img src="./docs/assets/banner.svg" alt="React JobListing — Find your next opportunity" width="100%" />
+
+<br />
+
+<a href="https://react.dev/"><img alt="React" src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white"></a>
+<a href="https://vite.dev/"><img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white"></a>
+<a href="https://tailwindcss.com/"><img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4-0891B2?style=flat-square&logo=tailwindcss&logoColor=white"></a>
+<a href="https://reactrouter.com/"><img alt="React Router" src="https://img.shields.io/badge/React_Router-7-CA4245?style=flat-square&logo=reactrouter&logoColor=white"></a>
+<img alt="JSON Server" src="https://img.shields.io/badge/JSON_Server-REST_API-6366F1?style=flat-square&logo=json&logoColor=white">
+
+<br />
+
+[**Explore features**](#features) &nbsp;·&nbsp; [**Quick start**](#quick-start) &nbsp;·&nbsp; [**Architecture**](#architecture) &nbsp;·&nbsp; [**API**](#api) &nbsp;·&nbsp; [**Deployment**](#deployment)
+
 </div>
 
----
+<br />
 
-## ✨ Overview
+## Built for the job hunt.
 
-React JobListing is a portfolio project for browsing and managing developer job opportunities. It demonstrates component-based UI development, client-side routing, controlled forms, asynchronous API requests and a frontend/backend deployment workflow.
+**React JobListing** is a responsive developer job board that brings browsing, job details and listing management into one interface. The project connects a component-driven React frontend to a lightweight JSON Server REST API, with separate frontend and backend deployment configurations.
 
-## 🚀 Features
+<div align="center">
 
-- Browse all jobs or view recent opportunities on the home page.
-- Expand and collapse job descriptions in reusable job cards.
-- Open a dedicated job details page with location and company contact information.
-- Create new job listings through a controlled form.
-- Edit and delete listings through management controls (see known limitations below).
-- Responsive layouts, loading indicators, toast notifications and a custom 404 page.
+<table>
+<tr>
+<td align="center" width="33%"><h2>05</h2><sub>Application routes</sub></td>
+<td align="center" width="33%"><h2>08</h2><sub>Reusable UI components</sub></td>
+<td align="center" width="33%"><h2>04</h2><sub>REST operations designed</sub></td>
+</tr>
+</table>
 
-## 🛠 Tech stack
+</div>
 
-| Layer | Technology |
-| --- | --- |
-| Frontend | React, JavaScript, Vite |
-| Styling | Tailwind CSS |
-| Routing | React Router DOM |
-| Mock backend | JSON Server |
-| Data storage | `src/jobs.json` |
-| UI utilities | React Icons, React Spinners, React Toastify |
-| Deployment configuration | Vercel frontend, Render API |
+## Features
 
-## 📐 Architecture
+<table>
+<tr>
+<td width="50%" valign="top">
 
-```mermaid
-flowchart LR
-    A[Browser] --> B[React UI]
-    B --> C[React Router]
-    C --> D[Pages and components]
-    D -->|Fetch /api/jobs| E[Proxy or rewrite]
-    E --> F[JSON Server]
-    F <--> G[(jobs.json)]
-```
+### 🔎 Discover opportunities
+Browse all job listings or explore a curated set of three recent jobs on the homepage. Expand descriptions and navigate to individual roles.
 
-Vite proxies `/api` to the local API in development. The Vercel configuration rewrites `/api` requests to the Render service in deployment and routes frontend URLs back to the single-page application.
+</td>
+<td width="50%" valign="top">
 
-## ⚡ Getting started
+### 📄 Explore job details
+Dedicated pages show job information, location, company description and contact details.
 
-**Prerequisites:** Git, npm and a Node.js version compatible with the installed Vite release (Node.js 22.12+ or a newer supported LTS release is recommended).
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### ✍️ Manage listings
+Controlled forms support creating listings and provide an editing interface. Delete controls include confirmation.
+
+</td>
+<td valign="top">
+
+### ⚡ Responsive experience
+Tailwind CSS layouts, reusable components, loading spinners, toast notifications and client-side navigation.
+
+</td>
+</tr>
+</table>
+
+## Quick start
+
+> **Requirements:** Git, npm and a supported Node.js LTS release (Node 22.12+ recommended). 
 
 ```bash
 git clone https://github.com/naveed24/react-joblisting.git
@@ -63,103 +77,178 @@ cd react-joblisting
 npm ci
 ```
 
-Open two terminals in the project directory:
-
-**Terminal 1 — API server**
+<table>
+<tr>
+<th width="50%">Terminal 01 · API</th>
+<th width="50%">Terminal 02 · Frontend</th>
+</tr>
+<tr>
+<td>
 
 ```bash
 npm run server
 ```
 
-**Terminal 2 — frontend**
+[localhost:8000/jobs](http://localhost:8000/jobs)
+
+</td>
+<td>
 
 ```bash
 npm run dev
 ```
 
-| Service | Local URL |
-| --- | --- |
-| React application | http://localhost:3000 |
-| JSON Server API | http://localhost:8000/jobs |
+[localhost:3000](http://localhost:3000)
 
-### Available commands
+</td>
+</tr>
+</table>
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start Vite development server |
-| `npm run server` | Start the local JSON Server API on port 8000 |
-| `npm run build` | Generate production frontend assets in `dist/` |
-| `npm run preview` | Preview the production frontend build |
-| `npm run lint` | Run ESLint |
-| `npm run start:server` | Start the API on port 10000 for hosting |
+Keep both terminals running, then open the frontend in your browser.
 
-## 📂 Project structure
+<details>
+<summary><b>All npm commands</b></summary>
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Vite development server |
+| `npm run server` | Local JSON Server API |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Preview production assets |
+| `npm run lint` | ESLint checks |
+| `npm run start:server` | Hosted API on port 10000 |
+
+</details>
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Browser"] --> B["React UI"]
+    B --> C["Router + Pages"]
+    C -->|"/api/jobs"| D["Vite proxy / Vercel rewrites"]
+    D --> E["JSON Server"]
+    E <--> F[("jobs.json")]
+
+    classDef frontend fill:#312e81,stroke:#818cf8,color:#ffffff
+    classDef backend fill:#164e63,stroke:#22d3ee,color:#ffffff
+    class B,C frontend
+    class D,E,F backend
+```
+
+The frontend uses relative API paths. Vite forwards requests to port `8000` in development, while Vercel rewrites route production API requests to Render.
+
+<details>
+<summary><b>Explore the project structure</b></summary>
 
 ```text
 react-joblisting/
-├── public/                 # Static assets
+├── docs/assets/           # README artwork
+├── public/                # Static assets
 ├── src/
-│   ├── assets/images/      # Application logo
-│   ├── components/         # Navbar, Hero, JobListing, Spinner, etc.
-│   ├── layouts/            # Shared page layout
-│   ├── pages/              # Home, jobs, details, add, edit and 404
-│   ├── App.jsx             # Routes and API mutations
-│   ├── index.css           # Global styling
-│   ├── jobs.json           # Mock API data
-│   └── main.jsx            # React entry point
-├── eslint.config.js
-├── index.html
+│   ├── assets/images/     # Application logo
+│   ├── components/        # Reusable UI
+│   ├── layouts/           # Shared layout
+│   ├── pages/             # Route-level views
+│   ├── App.jsx            # Routing & API operations
+│   ├── index.css          # Tailwind & global styling
+│   ├── jobs.json          # Mock data
+│   └── main.jsx           # Application entry point
 ├── package.json
 ├── package-lock.json
-├── vercel.json             # Production rewrites
-└── vite.config.js          # Development proxy and plugins
+├── vercel.json            # Production rewrites
+├── vite.config.js         # Local API proxy
+└── eslint.config.js
 ```
 
-## 🧭 Application routes
+</details>
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Home and recent jobs |
-| `/jobs` | Browse jobs |
+<details>
+<summary><b>Application routes</b></summary>
+
+| Path | View |
+| :--- | :--- |
+| `/` | Home & recent jobs |
+| `/jobs` | Browse all jobs |
 | `/jobs/:id` | Job details |
-| `/add-job` | Create a listing |
+| `/add-job` | Add a listing |
 | `/edit-job/:id` | Edit a listing |
-| `*` | Not found page |
+| `*` | Custom 404 fallback |
 
-## 🔌 API reference
+</details>
 
-The frontend accesses the API through `/api`; JSON Server itself exposes `/jobs`.
+## API
 
-| Method | Frontend endpoint | Purpose |
-| --- | --- | --- |
-| GET | `/api/jobs` | Retrieve all listings |
-| GET | `/api/jobs?_page=1&_per_page=3` | Retrieve recent listings |
-| GET | `/api/jobs/:id` | Retrieve one listing |
-| POST | `/api/jobs` | Create a listing |
-| PUT | `/api/jobs/:id` | Update a listing (intended) |
-| DELETE | `/api/jobs/:id` | Delete a listing |
+| Method | Endpoint | Action |
+| :--- | :--- | :--- |
+| ![GET](https://img.shields.io/badge/GET-0D9488?style=flat-square) | `/api/jobs` | List jobs |
+| ![GET](https://img.shields.io/badge/GET-0D9488?style=flat-square) | `/api/jobs/:id` | Fetch one job |
+| ![POST](https://img.shields.io/badge/POST-2563EB?style=flat-square) | `/api/jobs` | Create a job |
+| ![PUT](https://img.shields.io/badge/PUT-D97706?style=flat-square) | `/api/jobs/:id` | Update a job (intended) |
+| ![DELETE](https://img.shields.io/badge/DELETE-DC2626?style=flat-square) | `/api/jobs/:id` | Delete a job |
 
-## ☁️ Deployment
+The local JSON Server exposes these resources without the `/api` prefix. Recent jobs use `?_page=1&_per_page=3`.
 
-- **Frontend (Vercel):** Build with `npm run build`; output directory: `dist`.
-- **API (Render):** Start with `npm run start:server` after installing dependencies.
-- The existing `vercel.json` points to [the Render API](https://react-joblisting-api.onrender.com). Update the rewrite destination if you deploy a new API service.
+## Deployment
 
-## 🧩 Known limitations & roadmap
+<table>
+<tr>
+<td width="50%" valign="top">
 
-- The current edit request in `src/App.jsx` uses a single-quoted string instead of a template literal, preventing correct ID interpolation.
-- The job details page contains some hard-coded description and salary text; replace these with the corresponding job fields.
-- Await API mutations and check response status before showing success notifications.
-- Add automated tests, authentication, authorization and persistent database storage before using this as a production job board. JSON Server is a mock backend and its hosted filesystem may not preserve changes across redeployments.
+<img src="https://img.shields.io/badge/VERCEL-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel">
 
-## 👨‍💻 Author
+**Frontend**
 
-**Naveed Shareef** · [GitHub](https://github.com/naveed24) · [Original GitLab repository](https://gitlab.com/naveed.shareef/react-joblisting)
+Build: `npm run build`
+
+Output: `dist`
+
+</td>
+<td width="50%" valign="top">
+
+<img src="https://img.shields.io/badge/RENDER-615CF6?style=for-the-badge&logo=render&logoColor=white" alt="Render">
+
+**Mock REST API**
+
+Start: `npm run start:server`
+
+Port: `10000`
+
+</td>
+</tr>
+</table>
+
+[Configured API service ↗](https://react-joblisting-api.onrender.com)
+
+The existing `vercel.json` handles both API forwarding and single-page application routing. Update the destination if you deploy a different backend.
+
+<details>
+<summary><b>Development notes & roadmap</b></summary>
+
+This is a portfolio project using a mock backend, not an authenticated production service.
+
+- Correct the PUT request URL in `App.jsx` to interpolate the job ID with a template literal.
+- Replace hard-coded description and salary text on the job details page.
+- Await mutations and validate HTTP responses before showing success notifications.
+- Add automated tests, authentication, authorization and persistent storage. The JSON Server hosted filesystem may reset on redeployment.
+
+</details>
+
+<br />
 
 ---
 
 <div align="center">
-  <strong>Built with React and a passion for learning web development.</strong>
-  <br />
-  If you find this project useful, consider giving it a star.
+
+<img src="https://github.com/naveed24.png?size=100" width="64" alt="Naveed Shareef's GitHub avatar" />
+
+### Naveed Shareef
+
+Developer · Building practical web applications
+
+<a href="https://github.com/naveed24"><img src="https://img.shields.io/badge/GitHub-View_Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
+<a href="https://gitlab.com/naveed.shareef/react-joblisting"><img src="https://img.shields.io/badge/GitLab-Original_Source-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white" alt="Original GitLab source"></a>
+
+<sub>Made with React. Built to learn, explore and grow.</sub>
+
 </div>
